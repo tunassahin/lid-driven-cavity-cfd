@@ -23,3 +23,11 @@ def test_primary_vortex_location():
     u = res.u[:, i]
     j = np.where(np.diff(np.sign(u[5:-5])) != 0)[0][0] + 5
     assert 0.65 < res.y[j] < 0.80
+
+
+def test_centerline_is_at_the_middle_for_even_and_odd_grids():
+    for n in (32, 33):
+        x = np.linspace(0, 1, n)
+        u = np.tile(x, (n, 1))                       # u = x, so the centerline value is 0.5
+        res = cavity.Result(x, x, u, u, u, 0, 0.0)
+        assert np.allclose(cavity.centerline_u(res)[1], 0.5)

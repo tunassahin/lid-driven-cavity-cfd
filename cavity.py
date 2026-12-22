@@ -127,9 +127,9 @@ def solve(re: float = 100.0, n: int = 65, lid_speed: float = 1.0,
 
 
 def centerline_u(res: Result) -> tuple[np.ndarray, np.ndarray]:
-    """u along the vertical centerline x = 0.5."""
-    i = len(res.x) // 2
-    return res.y, res.u[:, i]
+    """u along the vertical centerline x = 0.5 (between two columns if n is even)."""
+    n = len(res.x)
+    return res.y, 0.5 * (res.u[:, (n - 1) // 2] + res.u[:, n // 2])
 
 
 def ghia_error(res: Result) -> float:
